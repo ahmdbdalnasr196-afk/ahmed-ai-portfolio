@@ -37,4 +37,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://ahmed-ai-automation-agency.vercel.app/sitemap.xml
+Sitemap: https://a4agency.site/sitemap.xml
