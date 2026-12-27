@@ -690,8 +690,30 @@ function rewriteProjectImages(map) {
   }
 }
 
+// ─── توليد الهيرو وOG وقت البناء ────────────────
+// من نفس صورة المصدر: الهيرو WebP 640×640 + كارت OG JPEG 1200×630
+const HERO_SRC = 'https://i.postimg.cc/P5kKHPhg/file-00000000003c81f4913b314446245685.png';
+
+async function buildHeroAndOg() {
+  fs.mkdirSync(path.join(OUT, 'assets/img'), { recursive: true });
+  const heroOut = path.join(OUT, 'assets/img/ahmed-hero.webp');
+  const ogOut = path.join(OUT, 'assets/img/og.jpg');
+  try {
+    if (!sharp) throw new Error('sharp غير متاح');
+    const buf = await fetchImage(HERO_SRC);
+    await sharp(buf).resize(640, 640, { fit: 'cover' }).webp({ quality: 82 }).toFile(heroOut);
+    await sharp(buf).resize(1200, 630, { fit: 'cover', position: 'centre' }).jpeg({ quality: 80 }).toFile(ogOut);
+    console.log('✓ هيرو + OG اتولدوا وقت البناء');
+  } catch (e) {
+    console.warn('⚠ فشل توليد الهيرو/OG:', e.message);
+    // تراجع آمن: الهيرو برابطه الخارجي لو فشل التوليد
+    if (!fs.existsSync(heroOut)) SITE.heroPhoto = HERO_SRC;
+  }
+}
+
 (async function main() {
   decodeB64Sources();
+  await buildHeroAndOg();
 
   const jobs = collectProjectImageJobs();
   const map = new Map();
