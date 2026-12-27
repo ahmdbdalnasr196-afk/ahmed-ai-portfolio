@@ -13,9 +13,9 @@ const SITE = {
   whatsappUrl: 'https://wa.me/201112778217',
   whatsappCta: 'https://wa.me/201112778217?text=' + encodeURIComponent('أهلا أحمد، شفت الموقع وعايز نكلم عن نظام لشغلي'),
   linkedin: 'https://www.linkedin.com/in/ahmed-abdelnaser1',
-  ogImage: 'https://i.postimg.cc/g0wcyvx9/IMG-20260515-WA0017.jpg',
-  heroPhoto: 'https://i.postimg.cc/P5kKHPhg/file-00000000003c81f4913b314446245685.png',
-  lastmod: '2026-12-27',
+  ogImage: 'https://a4agency.site/assets/img/og.jpg',
+  heroPhoto: '/assets/img/ahmed-hero.webp',
+  lastmod: '2026-12-28',
   lastmodLabel: 'آخر تحديث: ديسمبر 2026',
   chatWebhook: 'https://primary-production-1bce9.up.railway.app/webhook/0e84b357-6b6f-481b-8212-0fac0156e779',
   chatTimeout: 20000,
@@ -23,20 +23,20 @@ const SITE = {
 };
 
 const NAV = [
-  { label: 'الرئيسية', href: '/' },
+  { labelKey: 'home', href: '/' },
   {
-    label: 'الخدمات',
+    labelKey: 'services',
     href: '/#services',
     dropdown: [
-      { label: 'موظف ذكي على واتساب', href: '/whatsapp-ai-agent' },
-      { label: 'AI Agents للبيزنس', href: '/ai-agents' },
-      { label: 'أتمتة n8n', href: '/n8n-automation' },
-      { label: 'أنظمة الإدارة والمواقع', href: '/business-systems' },
+      { slug: 'whatsapp-ai-agent', label: 'موظف ذكي على واتساب' },
+      { slug: 'ai-agents', label: 'AI Agents للبيزنس' },
+      { slug: 'n8n-automation', label: 'أتمتة n8n' },
+      { slug: 'business-systems', label: 'أنظمة الإدارة والمواقع' },
     ],
   },
-  { label: 'المشاريع', href: '/projects' },
-  { label: 'منهجية الشغل', href: '/#process' },
-  { label: 'من أنا', href: '/#about' },
+  { labelKey: 'projects', href: '/projects' },
+  { labelKey: 'process', href: '/#process' },
+  { labelKey: 'about', href: '/#about' },
 ];
 
 const HOME = {
