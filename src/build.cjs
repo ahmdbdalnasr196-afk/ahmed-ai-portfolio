@@ -1,4 +1,6 @@
-// build.cjs — توليد كل صفحات الموقع الجديد إلى build/redesign
+// build.cjs — يولد كل صفحات الموقع إلى dist/ — نفس الأمر اللي Vercel بيشغّله عند النشر
+// محليا: node src/build.cjs (المخرجات في dist/)
+// على Vercel: بيتشغل تلقائيا من vercel.json (buildCommand + outputDirectory)
 const fs = require('fs');
 const path = require('path');
 
@@ -7,7 +9,8 @@ const { SERVICES } = require('./data-services.cjs');
 const { PROJECTS, PROJECTS_PAGE } = require('./data-projects.cjs');
 const T = require('./tpl.cjs');
 
-const OUT = process.env.A4_OUT || '/home/z/my-project/build/redesign';
+const ROOT = path.join(__dirname, '..');
+const OUT = process.env.A4_OUT || path.join(ROOT, 'dist');
 
 // ─── مكونات صفحة ───────────────────────────────────────────
 function statBox(s) {
@@ -505,5 +508,15 @@ write('sitemap.xml', buildSitemap());
 write('robots.txt', buildRobots());
 write('llms.txt', buildLlms());
 write('vercel.json', JSON.stringify({ cleanUrls: true, trailingSlash: false }, null, 2) + '\n');
+
+// ─── نسخ الأصول الثابتة لمخرجات البناء ───────────────
+// عشان Vercel يخدم كل حاجة من dist/: الصفحات + CSS + JS + الفايفيكون
+if (fs.existsSync(path.join(ROOT, 'assets'))) {
+  fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+}
+['favicon.svg', 'favicon.webp'].forEach((f) => {
+  const s = path.join(ROOT, f);
+  if (fs.existsSync(s)) fs.copyFileSync(s, path.join(OUT, f));
+});
 
 console.log('\nتم توليد الموقع كامل في', OUT);
