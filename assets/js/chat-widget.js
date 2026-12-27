@@ -1,11 +1,46 @@
-/* chat-widget.js — شات الويدجت الحقيقي على n8n (نفس الويب هوك والمنطق من الموقع الأصلي بالحرف)
-   الويب هوك: n8n مستضاف على Railway — مصدر الحقيقة الوحيد للرابط ومنطق الطلب */
+/* chat-widget.js — الشات الحقيقي على n8n (Railway) + محرك الانتباه
+   - نفس الويب هوك والمنطق الأصلي مع رسالة ترقية واضحة عند الفشل + تحويل للواتساب
+   - محرك الانتباه: كل 30 ثانية توهج واهتزاز للأيقونة + رسالة قصيرة بتتكتب حرف حرف
+   - ثنائي اللغة حسب data-lang على العنصر (ar / en) */
 (function () {
   'use strict';
 
-  // ─── مصدر واحد لرابط الويب هوك ───────────────
+  var widget = document.getElementById('chatWidget');
+  var PAGE_LANG = (widget && widget.getAttribute('data-lang')) === 'en' ? 'en' : 'ar';
+  var WA_URL = (widget && widget.getAttribute('data-wa')) || 'https://wa.me/201112778217';
+
   var AI_WEBHOOK_URL = 'https://primary-production-1bce9.up.railway.app/webhook/0e84b357-6b6f-481b-8212-0fac0156e779';
   var AI_WEBHOOK_TIMEOUT_MS = 20000;
+
+  // ─── نصوص الواجهة باللغتين ────────────────
+  var T = {
+    ar: {
+      welcome: 'أنا هنا يمكنك سؤالي عن أي شيء يخطر ببالك أنا هنا لمساعدتك والإجابة عليك',
+      fail: 'الميزة دي قيد التطوير والترقية دلوقتي — ابعتلي على واتساب ونرد عليك فورا.',
+      failLink: 'كلمني على واتساب',
+      teasers: [
+        'عايز تعرف الأتمتة هتفيد شغلك إزاي؟ اسألني',
+        'سؤال عن الأسعار أو مدة التنفيذ؟ أنا موجود',
+        'شايف الأنظمة المنفذة؟ أقدر أعرضها عليك',
+        'بيرد على عملائك وانت مش موجود… تحب تعرف أكثر؟',
+        'في حاجة بتاخد من وقت فريقك كل يوم؟ قولي عليها',
+        'اسألني عن أي خدمة وأنا أجاوبك فورا',
+      ],
+    },
+    en: {
+      welcome: 'I am here — ask me anything that crosses your mind. I am here to help you and answer you.',
+      fail: 'This feature is being upgraded right now — message me on WhatsApp and I will reply instantly.',
+      failLink: 'Message me on WhatsApp',
+      teasers: [
+        'Want to know how automation fits your business? Ask me',
+        'Question about pricing or timeline? I am here',
+        'Seen the delivered systems? I can walk you through them',
+        'It replies to your customers even while you sleep — curious?',
+        'Something eating your team’s time every day? Tell me',
+        'Ask me anything about the services and I will answer now',
+      ],
+    },
+  }[PAGE_LANG];
 
   var chatBackdrop = document.getElementById('chatBackdrop');
   var chatFloatingBtn = document.getElementById('chatFloatingBtn');
@@ -17,6 +52,7 @@
 
   var chatOpen = false;
   var isChatLoading = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ─── هوية الجلسة (نفس مفتاح الموقع الأصلي) ──
   var chatSessionId = (function getOrCreateSessionId() {
@@ -60,7 +96,6 @@
         console.error('[AI Assistant] Request timed out after', AI_WEBHOOK_TIMEOUT_MS, 'ms');
         throw new Error('TIMEOUT');
       }
-      // غالبا حجب CORS أو انقطاع شبكة — سجل تشخيصي كامل
       console.error('[AI Assistant] fetch() rejected before receiving any HTTP response — غالبا CORS. URL:', AI_WEBHOOK_URL, networkErr);
       throw new Error('NETWORK_ERROR');
     }
@@ -109,9 +144,10 @@
     return FALLBACK;
   }
 
-  // ─── فتح وإغلاق الشات ────────────────────────
+  // ─── فتح وإغلاق الشات ────────────────────
   function openChat() {
     chatOpen = true;
+    hideTeaser();
     chatWindow.classList.add('open');
     chatBackdrop.classList.add('active');
     chatFloatingBtn.style.display = 'none';
@@ -134,15 +170,14 @@
   });
 
   function showWelcomeMessage() {
-    var welcomeMsg = 'أهلا! أنا مساعد أحمد عبد الناصر الذكي. إزاي أقدر أساعدك النهاردة؟\n\nاسألني عن:\n• الخدمات المتاحة\n• تفاصيل المشاريع\n• طرق التواصل';
-    addChatMessage('support', welcomeMsg);
+    addChatMessage('support', T.welcome);
   }
 
   function addChatMessage(type, text) {
     var msgDiv = document.createElement('div');
     msgDiv.className = 'chat-msg ' + type;
     var now = new Date();
-    var timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    var timeStr = now.toLocaleTimeString(PAGE_LANG === 'en' ? 'en-GB' : 'ar-EG', { hour: '2-digit', minute: '2-digit' });
     msgDiv.innerHTML = text + '<span class="time">' + timeStr + '</span>';
     chatMessages.appendChild(msgDiv);
     scrollChatToBottom();
@@ -169,7 +204,7 @@
     }, 50);
   }
 
-  // ─── إرسال ───────────────────────────────────
+  // ─── إرسال ───────────────────────────
   async function handleChatSend() {
     var message = chatInput.value.trim();
     if (!message || isChatLoading) return;
@@ -187,7 +222,8 @@
     } catch (error) {
       console.error('[AI Assistant] Failed to get a response:', error.message || error);
       removeTypingIndicator();
-      addChatMessage('support', 'عذرا، حصل خطأ في الاتصال. جرب تاني أو كلمني على الواتساب مباشرة.');
+      // الميزة قيد التطوير/الترقية + التحويل المباشر للواتساب
+      addChatMessage('support', T.fail + ' <a href="' + WA_URL + '" target="_blank" rel="noopener">' + T.failLink + '</a>');
     } finally {
       isChatLoading = false;
       chatSendBtn.disabled = false;
@@ -230,5 +266,72 @@
     } catch (e) { /* ignore */ }
   }
 
+  // ═══ محرك الانتباه: توهج + اهتزاز + رسالة بتتكتب حرف حرف ═══
+  var teaserEl = null;
+  var teaserTimer = null;
+  var teaserIdx = 0;
+  var ATTENTION_INTERVAL_MS = 30000; // كل نص دقيقة تقريبا
+  var FIRST_DELAY_MS = 8000;
+
+  function ensureTeaserEl() {
+    if (teaserEl) return teaserEl;
+    teaserEl = document.createElement('button');
+    teaserEl.type = 'button';
+    teaserEl.className = 'chat-teaser';
+    teaserEl.id = 'chatTeaser';
+    teaserEl.innerHTML = '<span class="chat-teaser-txt"></span><span class="chat-teaser-caret" aria-hidden="true"></span>';
+    teaserEl.addEventListener('click', openChat);
+    widget.appendChild(teaserEl);
+    return teaserEl;
+  }
+
+  function hideTeaser() {
+    if (!teaserEl) return;
+    if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; }
+    teaserEl.classList.remove('show');
+    setTimeout(function () {
+      if (teaserEl && !teaserEl.classList.contains('show') && teaserEl.parentNode) teaserEl.remove();
+      teaserEl = null;
+    }, 400);
+  }
+
+  function showTeaserCycle() {
+    // مفيش أنيميشن لو الزائر طلب تقليل الحركة، أو الشات مفتوح، أو التاب مخفي
+    if (reduceMotion || chatOpen || document.hidden) return;
+    var msg = T.teasers[teaserIdx % T.teasers.length];
+    teaserIdx++;
+    var el = ensureTeaserEl();
+    var txtEl = el.querySelector('.chat-teaser-txt');
+    txtEl.textContent = '';
+    el.classList.add('show');
+
+    // توهج واهتزاز الأيقونة
+    chatFloatingBtn.classList.add('chat-alert');
+    setTimeout(function () { chatFloatingBtn.classList.remove('chat-alert'); }, 2200);
+
+    // الكتابة حرف حرف
+    var i = 0;
+    (function typeStep() {
+      if (!teaserEl) return; // اتقفل في نص الكتابة
+      if (i <= msg.length) {
+        txtEl.textContent = msg.slice(0, i);
+        i++;
+        teaserTimer = setTimeout(typeStep, 34);
+      } else {
+        // يقعد شوية وبعدين يختفي لوحده
+        teaserTimer = setTimeout(function () { hideTeaser(); }, 4800);
+      }
+    })();
+  }
+
+  function startAttention() {
+    if (reduceMotion) return;
+    setTimeout(function () {
+      showTeaserCycle();
+      setInterval(function () { showTeaserCycle(); }, ATTENTION_INTERVAL_MS);
+    }, FIRST_DELAY_MS);
+  }
+
   loadChatHistory();
+  startAttention();
 })();
