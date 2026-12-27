@@ -26,7 +26,7 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-# Common Crawl (يغذي كذا نموذج ذكاء اصطناعي)
+# Common Crawl
 User-agent: CCBot
 Allow: /
 
