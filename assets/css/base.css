@@ -43,6 +43,10 @@ body {
   min-height: 100vh;
 }
 
+/* النسخة الإنجليزية: Inter للجسم مع Cairo كسقوط */
+html[lang="en"] body { font-family: var(--font-en); line-height: 1.75; letter-spacing: 0.002em; }
+html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 { line-height: 1.25; }
+
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-decoration: none; transition: color 0.25s; }
 a:hover { color: var(--glow); }
@@ -117,6 +121,10 @@ p { margin: 0 0 0.9em; }
 .card-link .arw { width: 16px; height: 16px; transition: transform 0.25s; }
 .card-link .arw svg { width: 100%; height: 100%; }
 .card-link:hover .arw { transform: translateX(-4px); }
+
+/* الإنجليزية LTR: السهم بيتقلب ويترجع يمين */
+html[lang="en"] .arw { transform: scaleX(-1); }
+html[lang="en"] .card-link:hover .arw { transform: translateX(-4px) scaleX(-1); }
 
 .center-link { text-align: center; margin-top: 40px; }
 

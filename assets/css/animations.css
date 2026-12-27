@@ -14,7 +14,7 @@
 /* no-JS fallback: كل حاجة ظاهرة من غير جافاسكريبت */
 .no-js .reveal, .reveal.no-js { opacity: 1; transform: none; }
 
-/* ─── خلفيات متحركة ──────────────────────── */
+/* ─── خلفيات متحركة ──────────────────── */
 @keyframes auroraFloat {
   0% { transform: translate(0, 0) scale(1); }
   100% { transform: translate(-4%, 6%) scale(1.08); }
@@ -30,7 +30,7 @@
   50% { transform: translateY(-11px); }
 }
 
-/* ─── بداية الهيرو ────────────────────────── */
+/* ─── بداية الهيرو ──────────────────── */
 .hero .kicker, .hero h1, .hero-sub, .hero-actions, .hero-stats, .hero-visual {
   animation: heroUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
@@ -48,7 +48,21 @@
 .btn:hover { animation: btnPop 0.35s ease; }
 @keyframes btnPop { 0% { transform: translateY(-1px); } 55% { transform: translateY(-4px); } 100% { transform: translateY(-2px); } }
 
-/* ─── احترام تقليل الحركة ────────────────── */
+/* ─── انتباه الشات: اهتزاز + توهج ─────────── */
+@keyframes chatAlertShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-4px) rotate(-6deg); }
+  30% { transform: translateX(4px) rotate(6deg); }
+  45% { transform: translateX(-3px) rotate(-3deg); }
+  60% { transform: translateX(3px) rotate(3deg); }
+  80% { transform: translateX(-2px) rotate(-1deg); }
+}
+@keyframes chatAlertGlow {
+  0%, 100% { box-shadow: 0 14px 40px rgba(46, 155, 255, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(46, 155, 255, 0.16), 0 0 34px rgba(46, 155, 255, 0.8), 0 18px 70px rgba(46, 155, 255, 0.55); }
+}
+
+/* ─── احترام تقليل الحركة ────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -59,6 +73,8 @@
   .reveal { opacity: 1; transform: none; }
   .aurora, .float-card, .photo-ring { animation: none !important; }
   .chat-floating-btn::after { animation: none !important; }
+  .chat-floating-btn.chat-alert { animation: none !important; }
+  .chat-teaser-caret { animation: none !important; }
 }
 
 /* ─── تخفيف على الموبايل ─────────────────── */
