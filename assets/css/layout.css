@@ -1,0 +1,299 @@
+/* layout.css — الهيدر والقائمة والفوتر وشات الويدجت وواتساب العائم */
+
+/* ─── الهيدر ───────────────────────────── */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10, 24, 48, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.site-header.scrolled {
+  background: rgba(8, 20, 42, 0.88);
+  border-bottom-color: var(--stroke);
+  box-shadow: 0 8px 30px rgba(4, 12, 30, 0.4);
+}
+
+.header-inner {
+  display: flex; align-items: center; gap: 22px;
+  padding-block: 12px;
+}
+
+/* البراند — A⁴ وأحمد بنفس الوزن */
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  font-family: var(--font-en); font-weight: 800; font-size: 1.15rem;
+  color: #fff; letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #1E6FE8, #2E9BFF);
+  border-radius: 12px; box-shadow: var(--shadow-glow);
+  border: 1px solid rgba(159, 212, 255, 0.35);
+}
+.brand-mark sup { font-size: 0.55em; margin-inline-start: 1px; transform: translateY(-2px); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong { font-size: 1.06rem; font-weight: 900; letter-spacing: 0.5px; }
+.brand-text small { color: var(--muted); font-size: 0.72rem; font-weight: 600; }
+
+/* القائمة */
+.main-nav { margin-inline-start: auto; }
+.nav-list { display: flex; align-items: center; gap: 4px; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 13px; border-radius: 10px;
+  color: var(--muted); font-weight: 700; font-size: 0.97rem;
+  transition: color 0.25s, background 0.25s;
+}
+.nav-link:hover, .nav-link.active { color: var(--text); background: var(--accent-soft); }
+
+.nav-has-drop { position: relative; }
+.nav-drop-btn .chev { width: 14px; height: 14px; transition: transform 0.3s; }
+.nav-drop-btn .chev svg { width: 100%; height: 100%; }
+.nav-has-drop.open .chev { transform: rotate(180deg); }
+
+.nav-dropdown {
+  position: absolute; top: calc(100% + 10px); inset-inline-start: 0;
+  min-width: 250px; padding: 10px;
+  background: #0D1C36; border: 1px solid var(--stroke-strong);
+  border-radius: 16px; box-shadow: var(--shadow-1);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  z-index: 110;
+}
+.nav-has-drop.open .nav-dropdown, .nav-has-drop:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown a {
+  display: block; padding: 9px 14px; border-radius: 10px;
+  color: var(--muted); font-weight: 600; font-size: 0.95rem;
+}
+.nav-dropdown a:hover { color: var(--text); background: var(--accent-soft); }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+/* زر القائمة للموبايل */
+.nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; border-radius: 12px; border: 1px solid var(--stroke-strong); }
+.nav-toggle span { display: block; height: 2px; width: 100%; background: var(--text); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-nav { display: none; }
+
+@media (max-width: 960px) {
+  .main-nav { display: none; }
+  .header-cta-label { display: none; }
+  .nav-toggle { display: inline-flex; }
+
+  .mobile-nav {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(8, 18, 38, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 96px 26px 40px;
+    overflow-y: auto;
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav ul { display: flex; flex-direction: column; gap: 4px; }
+  .mobile-nav > ul > li > a {
+    display: block; padding: 13px 6px; font-size: 1.15rem; font-weight: 800;
+    color: var(--text); border-bottom: 1px solid var(--stroke);
+  }
+  .mobile-sub { padding: 6px 16px 12px; }
+  .mobile-sub li a { display: block; padding: 7px 4px; color: var(--muted); font-weight: 600; font-size: 0.98rem; }
+  .mobile-sub li a::before { content: '— '; color: var(--accent); }
+  .mobile-wa { margin-top: 26px; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .brand-text small { display: none; }
+  .header-inner { gap: 10px; }
+  .btn .header-cta-label { display: none; }
+}
+
+/* ─── الفوتر ───────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--stroke);
+  background: linear-gradient(180deg, #081226, #060D1E);
+  padding: 64px 0 28px; margin-top: 40px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
+  gap: 36px; margin-bottom: 44px;
+}
+.footer-brand .brand { margin-bottom: 14px; }
+.footer-brand > p { color: var(--muted); font-size: 0.95rem; max-width: 340px; }
+.footer-contact { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.footer-contact a {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--muted); font-size: 0.95rem; font-weight: 600;
+}
+.footer-contact a:hover { color: var(--accent); }
+.footer-contact .icon { width: 18px; height: 18px; }
+
+.footer-col h4 { font-size: 1rem; margin-bottom: 14px; color: var(--glow); }
+.footer-col ul { display: flex; flex-direction: column; gap: 9px; }
+.footer-col a { color: var(--muted); font-size: 0.95rem; }
+.footer-col a:hover { color: var(--accent); }
+
+.footer-bottom { border-top: 1px solid var(--stroke); padding-top: 22px; text-align: center; }
+.footer-bottom p { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; gap: 26px; } }
+
+/* ─── شات الويدجت (نفس بنية الموقع الأصلي) ── */
+.chat-widget { position: fixed; bottom: 22px; inset-inline-start: 22px; z-index: 130; }
+
+.chat-floating-btn {
+  position: relative; width: 60px; height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1E6FE8, #2E9BFF);
+  box-shadow: 0 14px 40px rgba(46, 155, 255, 0.4);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.25s;
+}
+.chat-floating-btn svg { width: 28px; height: 28px; fill: #fff; }
+.chat-floating-btn:hover { transform: scale(1.07); }
+.chat-floating-btn::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid rgba(46, 155, 255, 0.45);
+  animation: chatPulse 2.2s ease-out infinite;
+}
+@keyframes chatPulse {
+  0% { transform: scale(0.9); opacity: 1; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.chat-tooltip {
+  position: absolute; inset-inline-start: 70px; top: 50%; transform: translateY(-50%);
+  background: #0D1C36; border: 1px solid var(--stroke-strong);
+  color: var(--text); font-size: 0.85rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 10px; white-space: nowrap;
+  opacity: 0; visibility: hidden; transition: opacity 0.25s;
+  box-shadow: var(--shadow-1);
+}
+.chat-floating-btn:hover .chat-tooltip { opacity: 1; visibility: visible; }
+
+.chat-backdrop {
+  position: fixed; inset: 0; z-index: -1;
+  background: rgba(4, 10, 24, 0.5); opacity: 0;
+  transition: opacity 0.3s; pointer-events: none;
+}
+.chat-backdrop.active { opacity: 1; pointer-events: auto; }
+
+.chat-window {
+  position: absolute; bottom: 74px; inset-inline-start: 0;
+  width: min(360px, calc(100vw - 44px));
+  background: #0C1A33;
+  border: 1px solid var(--stroke-strong);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow-1);
+  display: flex; flex-direction: column;
+  opacity: 0; transform: translateY(14px) scale(0.98);
+  transform-origin: bottom left;
+  transition: opacity 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none; visibility: hidden;
+}
+.chat-window.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+
+.chat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #1E6FE8, #2E9BFF);
+  color: #fff;
+}
+.chat-header-info h4 { font-size: 0.98rem; margin: 0; }
+.chat-header-info span { font-size: 0.75rem; opacity: 0.9; }
+.chat-close-btn { color: #fff; opacity: 0.85; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.chat-close-btn svg { width: 16px; height: 16px; }
+.chat-close-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.18); }
+
+.chat-messages {
+  height: 300px; overflow-y: auto;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  background: #0A1428;
+}
+
+.chat-msg {
+  max-width: 86%; padding: 10px 14px; border-radius: 14px;
+  font-size: 0.92rem; line-height: 1.7; position: relative;
+  white-space: pre-line; word-break: break-word;
+}
+.chat-msg .time {
+  display: block; font-size: 0.65rem; opacity: 0.55; margin-top: 4px;
+}
+.chat-msg.support {
+  align-self: flex-start;
+  background: #14264a; border: 1px solid var(--stroke);
+  border-end-start-radius: 4px;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--accent), #1B6FE0);
+  color: #fff; border-end-end-radius: 4px;
+}
+
+.typing-indicator { display: flex; gap: 5px; padding: 12px 14px; background: #14264a; border-radius: 14px; align-self: flex-start; width: fit-content; }
+.typing-indicator span {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+  animation: typing 1.1s infinite ease-in-out;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.18s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+.chat-input-area { display: flex; gap: 8px; padding: 12px; background: #0C1A33; border-top: 1px solid var(--stroke); }
+.chat-input-area input {
+  flex: 1; background: #0A1428; border: 1px solid var(--stroke-strong);
+  border-radius: 12px; padding: 11px 14px; color: var(--text);
+  font-family: inherit; font-size: 0.95rem;
+}
+.chat-input-area input:focus { outline: none; border-color: var(--accent); }
+.chat-send-btn {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #1B6FE0);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.chat-send-btn svg { width: 18px; height: 18px; fill: #fff; }
+.chat-send-btn:hover { transform: scale(1.06); }
+.chat-send-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ─── زر واتساب العائم ─────────────────── */
+.wa-float {
+  position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 120;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--wa), var(--wa-dark));
+  box-shadow: 0 14px 40px rgba(37, 211, 102, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.25s;
+}
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+.wa-float:hover { transform: scale(1.07); }
+.wa-tip {
+  position: absolute; inset-inline-end: 70px; top: 50%; transform: translateY(-50%);
+  background: #0D1C36; border: 1px solid var(--stroke-strong);
+  color: var(--text); font-size: 0.85rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 10px; white-space: nowrap;
+  opacity: 0; visibility: hidden; transition: opacity 0.25s;
+  box-shadow: var(--shadow-1);
+}
+.wa-float:hover .wa-tip { opacity: 1; visibility: visible; }
+
+@media (max-width: 640px) {
+  .chat-widget { bottom: 16px; inset-inline-start: 16px; }
+  .wa-float { bottom: 16px; inset-inline-end: 16px; }
+  .chat-tooltip, .wa-tip { display: none; }
+}
+
+/* ─── مسار التنقل ─────────────────────── */
+.breadcrumbs { margin-bottom: 18px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; }
+.breadcrumbs li { color: var(--muted); }
+.breadcrumbs li + li::before { content: '‹'; margin-inline-end: 6px; color: var(--accent); }
+.breadcrumbs a { color: var(--muted); }
+.breadcrumbs a:hover { color: var(--accent); }
+.breadcrumbs [aria-current="page"] { color: var(--glow); }

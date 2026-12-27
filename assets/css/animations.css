@@ -1,0 +1,69 @@
+/* animations.css — الحركة (كل أنيميشن أقصر من 1.5 ثانية) */
+
+/* ─── الظهور عند التمرير ─────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; will-change: auto; }
+
+/* no-JS fallback: كل حاجة ظاهرة من غير جافاسكريبت */
+.no-js .reveal, .reveal.no-js { opacity: 1; transform: none; }
+
+/* ─── خلفيات متحركة ──────────────────────── */
+@keyframes auroraFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-4%, 6%) scale(1.08); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-11px); }
+}
+
+/* ─── بداية الهيرو ────────────────────────── */
+.hero .kicker, .hero h1, .hero-sub, .hero-actions, .hero-stats, .hero-visual {
+  animation: heroUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero h1 { animation-delay: 0.08s; }
+.hero-sub { animation-delay: 0.16s; }
+.hero-actions { animation-delay: 0.24s; }
+.hero-stats { animation-delay: 0.32s; }
+.hero-visual { animation-delay: 0.2s; }
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ─── شات الويدجت والأزرار ──────────────── */
+.btn:hover { animation: btnPop 0.35s ease; }
+@keyframes btnPop { 0% { transform: translateY(-1px); } 55% { transform: translateY(-4px); } 100% { transform: translateY(-2px); } }
+
+/* ─── احترام تقليل الحركة ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .aurora, .float-card, .photo-ring { animation: none !important; }
+  .chat-floating-btn::after { animation: none !important; }
+}
+
+/* ─── تخفيف على الموبايل ─────────────────── */
+@media (max-width: 640px) {
+  .aurora { filter: blur(60px); opacity: 0.8; }
+  .grid-lines { background-size: 36px 36px; }
+  .float-card { font-size: 0.78rem; padding: 8px 12px; }
+}
