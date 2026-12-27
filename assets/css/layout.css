@@ -70,6 +70,18 @@
 
 .header-actions { display: flex; align-items: center; gap: 12px; }
 
+/* زر تبديل اللغة (نفس الصفحة باللغة التانية) */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 12px;
+  border: 1px solid var(--stroke-strong);
+  background: rgba(16, 32, 58, 0.5);
+  color: var(--text); font-weight: 800; font-size: 0.86rem;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.lang-switch:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--glow); }
+.lang-switch .icon { width: 17px; height: 17px; }
+
 /* زر القائمة للموبايل */
 .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; border-radius: 12px; border: 1px solid var(--stroke-strong); }
 .nav-toggle span { display: block; height: 2px; width: 100%; background: var(--text); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
@@ -100,7 +112,9 @@
   .mobile-sub { padding: 6px 16px 12px; }
   .mobile-sub li a { display: block; padding: 7px 4px; color: var(--muted); font-weight: 600; font-size: 0.98rem; }
   .mobile-sub li a::before { content: '— '; color: var(--accent); }
-  .mobile-wa { margin-top: 26px; width: 100%; }
+  .mobile-extra { margin-top: 18px; }
+  .mobile-extra .lang-switch { width: 100%; justify-content: center; padding: 12px; font-size: 1rem; }
+  .mobile-wa { margin-top: 12px; width: 100%; }
 }
 
 @media (max-width: 560px) {
@@ -176,6 +190,31 @@
   box-shadow: var(--shadow-1);
 }
 .chat-floating-btn:hover .chat-tooltip { opacity: 1; visibility: visible; }
+
+/* ─── بالون رسالة الشات (بيتكتب حرف حرف) ─── */
+.chat-teaser {
+  position: absolute; bottom: 76px; inset-inline-start: 0;
+  max-width: min(262px, calc(100vw - 90px));
+  text-align: start; cursor: pointer;
+  background: #0D1C36; border: 1px solid var(--stroke-strong);
+  border-radius: 14px; border-start-start-radius: 4px;
+  padding: 11px 15px; font-size: 0.87rem; font-weight: 600; line-height: 1.6;
+  color: var(--text); box-shadow: var(--shadow-1);
+  opacity: 0; transform: translateY(8px); visibility: hidden;
+  transition: opacity 0.35s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+}
+.chat-teaser.show { opacity: 1; transform: none; visibility: visible; }
+.chat-teaser-caret {
+  display: inline-block; width: 2px; height: 1em; margin-inline-start: 3px;
+  background: var(--accent); vertical-align: -0.15em;
+  animation: caretBlink 0.75s steps(1) infinite;
+}
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+/* ─── انتباه الأيقونة: توهج + اهتزاز ─── */
+.chat-floating-btn.chat-alert {
+  animation: chatAlertShake 0.7s ease-in-out 3, chatAlertGlow 2.2s ease-in-out;
+}
 
 .chat-backdrop {
   position: fixed; inset: 0; z-index: -1;
