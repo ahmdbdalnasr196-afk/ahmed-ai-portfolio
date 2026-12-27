@@ -1,8 +1,9 @@
-// tpl.cjs — قوالب مشتركة لكل الصفحات (هيدر، فوتر، شات n8n، SEO، Schema)
+// tpl.cjs — القوالب المشتركة لكل الصفحات (هيدر، فوتر، شات n8n، SEO، Schema)
+// دعم كامل للغتين: كل دالة بتاخد ctx = { lang, ui, services, altHref }
 // الأيقونات مستوردة من tpl-icons.cjs
 
 const { SITE, NAV } = require('./data-site.cjs');
-const { PROJECTS } = require('./data-projects.cjs');
+const { UI } = require('./i18n.cjs');
 const { esc, I, icon } = require('./tpl-icons.cjs');
 
 // ─── الـ Schema (مطابقة للمحتوى المرئي بالحرف) ───────
@@ -10,7 +11,7 @@ function ld(obj) {
   return '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</' + 'script>';
 }
 
-function schemaOrg() {
+function schemaOrg(ctx) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -22,7 +23,7 @@ function schemaOrg() {
     image: SITE.ogImage,
     telephone: SITE.phoneIntl,
     priceRange: '$$',
-    description: 'وكالة متخصصة في بناء منظومات ذكاء اصطناعي متكاملة للشركات والعيادات والمطاعم في مصر والوطن العربي: AI Agents وأتمتة n8n وأنظمة إدارة وقواعد بيانات. أكثر من 30 نظام منفذ فعليا لعملاء حقيقيين.',
+    description: ctx.ui.schemaDesc,
     areaServed: [
       { '@type': 'Country', name: 'Egypt' },
       { '@type': 'Place', name: 'Middle East' },
@@ -43,7 +44,7 @@ function schemaPerson() {
     alternateName: SITE.personEn,
     jobTitle: 'AI Systems Architect',
     url: SITE.url + '/',
-    image: SITE.heroPhoto,
+    image: SITE.url + SITE.heroPhoto,
     telephone: SITE.phoneIntl,
     worksFor: { '@id': SITE.url + '/#business' },
     sameAs: [SITE.linkedin],
@@ -52,14 +53,14 @@ function schemaPerson() {
   };
 }
 
-function schemaWebsite() {
+function schemaWebsite(ctx) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': SITE.url + '/#website',
-    url: SITE.url + '/',
+    url: SITE.url + (ctx.lang === 'en' ? '/en' : '/'),
     name: 'A⁴ — Ahmed AI Automation Agency',
-    inLanguage: 'ar',
+    inLanguage: ctx.lang,
     publisher: { '@id': SITE.url + '/#business' },
   };
 }
@@ -76,7 +77,7 @@ function schemaFaq(items) {
   };
 }
 
-function schemaService(service) {
+function schemaService(service, ctx) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -84,12 +85,12 @@ function schemaService(service) {
     serviceType: service.navLabel,
     provider: { '@id': SITE.url + '/#business' },
     areaServed: { '@type': 'Country', name: 'Egypt' },
-    url: SITE.url + '/' + service.slug,
+    url: SITE.url + (ctx.lang === 'en' ? '/en/' : '/') + service.slug,
     description: service.desc,
   };
 }
 
-function schemaBreadcrumb(items) {
+function schemaBreadcrumb(items, ctx) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -103,13 +104,19 @@ function schemaBreadcrumb(items) {
 }
 
 // ─── <head> ───────────────────────────────
-function head(page) {
+function head(page, ctx) {
+  const lang = ctx.lang;
   const path = page.path || '/' + (page.slug || '');
   const canonical = SITE.url + (path === '/' ? '/' : path);
+  // نسخة الصفحة باللغة التانية (للتبديل في نفس الصفحة)
+  const altPath = page.altPath || '/';
+  const altCanonical = SITE.url + (altPath === '/' ? '/' : altPath);
+  const arUrl = lang === 'ar' ? canonical : altCanonical;
+  const enUrl = lang === 'en' ? canonical : altCanonical;
   const cssFiles = page.css || ['base', 'layout', 'components', 'page', 'animations'];
   return [
     '<!DOCTYPE html>',
-    '<html lang="ar" dir="rtl">',
+    '<html lang="' + lang + '" dir="' + ctx.ui.dir + '">',
     '<head>',
     '<meta charset="UTF-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
@@ -119,16 +126,18 @@ function head(page) {
     '<meta name="author" content="' + SITE.personEn + '">',
     '<meta name="robots" content="index, follow, max-image-preview:large">',
     '<link rel="canonical" href="' + canonical + '">',
-    '<link rel="alternate" hreflang="ar" href="' + canonical + '">',
-    '<link rel="alternate" hreflang="x-default" href="' + canonical + '">',
+    '<link rel="alternate" hreflang="ar" href="' + arUrl + '">',
+    '<link rel="alternate" hreflang="en" href="' + enUrl + '">',
+    '<link rel="alternate" hreflang="x-default" href="' + arUrl + '">',
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="' + canonical + '">',
     '<meta property="og:title" content="' + esc(page.ogTitle || page.title) + '">',
     '<meta property="og:description" content="' + esc(page.desc) + '">',
     '<meta property="og:image" content="' + SITE.ogImage + '">',
-    '<meta property="og:image:width" content="320">',
-    '<meta property="og:image:height" content="320">',
-    '<meta property="og:locale" content="ar_AR">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:locale" content="' + ctx.ui.ogLocale + '">',
+    '<meta property="og:locale:alternate" content="' + (lang === 'ar' ? 'en_US' : 'ar_AR') + '">',
     '<meta property="og:site_name" content="' + SITE.brandFull + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     '<meta name="twitter:title" content="' + esc(page.title) + '">',
@@ -146,113 +155,138 @@ function head(page) {
 }
 
 // ─── الهيدر ──────────────────────────
-function header(activePath) {
+function header(activePath, ctx) {
+  const L = ctx.ui;
+  // روابط القائمة حسب اللغة (الإنجليزية ببادئة /en والأنكورز بدون سلاش)
+  const navHref = (h) => {
+    if (ctx.lang !== 'en') return h;
+    if (h === '/') return '/en';
+    if (h.startsWith('/#')) return '/en' + h.slice(1); // /#services → /en#services
+    return '/en' + h;
+  };
   const navItems = NAV.map((item) => {
+    const label = item.labelKey ? L.nav[item.labelKey] : item.label;
+    const itemHref = navHref(item.href);
     const isActive = item.href === activePath || (item.href !== '/' && activePath.startsWith(item.href));
     if (item.dropdown) {
       const drop = item.dropdown
-        .map((d) => '<li><a href="' + d.href + '">' + d.label + '</a></li>')
+        .map((d) => {
+          const svc = ctx.services.find((s) => s.slug === d.slug);
+          return '<li><a href="' + (ctx.lang === 'en' ? '/en/' : '/') + d.slug + '">' + (svc ? svc.navLabel : d.label) + '</a></li>';
+        })
         .join('');
       return (
         '<li class="nav-has-drop">' +
-        '<button type="button" class="nav-link nav-drop-btn" aria-expanded="false">' + item.label + icon('chevron', 'chev') + '</button>' +
+        '<button type="button" class="nav-link nav-drop-btn" aria-expanded="false">' + label + icon('chevron', 'chev') + '</button>' +
         '<ul class="nav-dropdown">' + drop + '</ul>' +
         '</li>'
       );
     }
-    return '<li><a class="nav-link' + (isActive ? ' active' : '') + '" href="' + item.href + '">' + item.label + '</a></li>';
+    return '<li><a class="nav-link' + (isActive ? ' active' : '') + '" href="' + itemHref + '">' + label + '</a></li>';
   }).join('');
 
   const mobileItems = NAV.map((item) => {
-    let inner = '<a href="' + item.href + '">' + item.label + '</a>';
+    const label = item.labelKey ? L.nav[item.labelKey] : item.label;
+    let inner = '<a href="' + navHref(item.href) + '">' + label + '</a>';
     if (item.dropdown) {
-      inner += '<ul class="mobile-sub">' + item.dropdown.map((d) => '<li><a href="' + d.href + '">' + d.label + '</a></li>').join('') + '</ul>';
+      inner += '<ul class="mobile-sub">' + item.dropdown.map((d) => {
+        const svc = ctx.services.find((s) => s.slug === d.slug);
+        return '<li><a href="' + (ctx.lang === 'en' ? '/en/' : '/') + d.slug + '">' + (svc ? svc.navLabel : d.label) + '</a></li>';
+      }).join('') + '</ul>';
     }
     return '<li>' + inner + '</li>';
   }).join('');
 
+  const langSwitch =
+    '<a class="lang-switch" href="' + (ctx.altHref || (ctx.lang === 'ar' ? '/en' : '/')) + '" hreflang="' + (ctx.lang === 'ar' ? 'en' : 'ar') + '" aria-label="' + L.langSwitchAria + '">' +
+    icon('globe', 'globe-ic') + '<span>' + L.langSwitchLabel + '</span></a>';
+
   return [
-    '<a class="skip-link" href="#main">تخطى للمحتوى</a>',
+    '<a class="skip-link" href="#main">' + L.skipLink + '</a>',
     '<header class="site-header" id="siteHeader">',
     '<div class="header-inner container">',
-    '<a href="/" class="brand" aria-label="A4 Agency — الرئيسية">',
+    '<a href="' + (ctx.lang === 'en' ? '/en' : '/') + '" class="brand" aria-label="A4 Agency">',
     '<span class="brand-mark">A<sup>4</sup></span>',
-    '<span class="brand-text"><strong>A⁴</strong><small>منظومات ذكاء اصطناعي — ' + SITE.person + '</small></span>',
+    '<span class="brand-text"><strong>A⁴</strong><small>' + L.brandSmall + ' — ' + (ctx.lang === 'ar' ? SITE.person : SITE.personEn) + '</small></span>',
     '</a>',
-    '<nav class="main-nav" aria-label="القائمة الرئيسية"><ul class="nav-list">' + navItems + '</ul></nav>',
+    '<nav class="main-nav" aria-label="' + L.nav.home + '"><ul class="nav-list">' + navItems + '</ul></nav>',
     '<div class="header-actions">',
-    '<a href="' + SITE.whatsappUrl + '" target="_blank" rel="noopener" class="btn btn-wa btn-sm">' + icon('whatsapp', 'wa-ic') + '<span>كلمنا واتساب</span></a>',
-    '<button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>',
+    langSwitch,
+    '<a href="' + SITE.whatsappUrl + '" target="_blank" rel="noopener" class="btn btn-wa btn-sm">' + icon('whatsapp', 'wa-ic') + '<span>' + L.waBtn + '</span></a>',
+    '<button class="nav-toggle" id="navToggle" aria-label="' + L.navToggleAria + '" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>',
     '</div>',
     '</div>',
-    '<nav class="mobile-nav" id="mobileNav" aria-label="القائمة للموبايل"><ul>' + mobileItems + '</ul>' +
-    '<a href="' + SITE.whatsappUrl + '" target="_blank" rel="noopener" class="btn btn-wa mobile-wa">' + icon('whatsapp', 'wa-ic') + '<span>كلمنا واتساب</span></a></nav>',
+    '<nav class="mobile-nav" id="mobileNav" aria-label="' + L.nav.home + '"><ul>' + mobileItems + '</ul>' +
+    '<div class="mobile-extra">' + langSwitch + '</div>' +
+    '<a href="' + SITE.whatsappUrl + '" target="_blank" rel="noopener" class="btn btn-wa mobile-wa">' + icon('whatsapp', 'wa-ic') + '<span>' + L.waBtn + '</span></a></nav>',
     '</header>',
   ].join('\n');
 }
 
 // ─── الفوتر ──────────────────────────
-function footer() {
-  const svc = require('./data-services.cjs').SERVICES;
+function footer(ctx) {
+  const L = ctx.ui;
+  const svc = ctx.services;
   return [
     '<footer class="site-footer">',
     '<div class="container">',
     '<div class="footer-grid">',
     '<div class="footer-brand">',
-    '<div class="brand" aria-hidden="true"><span class="brand-mark">A<sup>4</sup></span><span class="brand-text"><strong>A⁴</strong><small>منظومات ذكاء اصطناعي</small></span></div>',
-    '<p>' + SITE.person + ' — ' + SITE.role + '. أكتر من 30 نظام منفذ في مصر والوطن العربي.</p>',
+    '<div class="brand" aria-hidden="true"><span class="brand-mark">A<sup>4</sup></span><span class="brand-text"><strong>A⁴</strong><small>' + L.footerTagline + '</small></span></div>',
+    '<p>' + L.footerAbout + '</p>',
     '<div class="footer-contact">',
-    '<a href="' + SITE.whatsappUrl + '" target="_blank" rel="noopener">' + icon('whatsapp', 'wa-ic') + 'واتساب: ' + SITE.phoneDisplay + '</a>',
+    '<a href="' + SITE.whatsappUrl + '" target="_blank" rel="noopener">' + icon('whatsapp', 'wa-ic') + L.waLabel + SITE.phoneDisplay + '</a>',
     '<a href="tel:' + SITE.phoneIntl + '">' + icon('phone') + SITE.phoneDisplay + '</a>',
     '<a href="' + SITE.linkedin + '" target="_blank" rel="noopener">' + icon('linkedin') + 'LinkedIn</a>',
     '</div>',
     '</div>',
-    '<div class="footer-col"><h4>الخدمات</h4><ul>' +
-    svc.map((s) => '<li><a href="/' + s.slug + '">' + s.navLabel + '</a></li>').join('') +
-    '<li><a href="/#faq">أسئلة شائعة</a></li></ul></div>',
-    '<div class="footer-col"><h4>المشاريع</h4><ul>' +
-    '<li><a href="/projects">كل المشاريع</a></li>' +
-    PROJECTS.map((p) => '<li><a href="/projects/' + p.slug + '">' + p.titleAr + '</a></li>').join('') +
+    '<div class="footer-col"><h4>' + L.colServices + '</h4><ul>' +
+    svc.map((s) => '<li><a href="' + (ctx.lang === 'en' ? '/en/' : '/') + s.slug + '">' + s.navLabel + '</a></li>').join('') +
+    '<li><a href="' + (ctx.lang === 'en' ? '/en#faq' : '/#faq') + '">' + L.faqLink + '</a></li></ul></div>',
+    '<div class="footer-col"><h4>' + L.colProjects + '</h4><ul>' +
+    '<li><a href="' + (ctx.lang === 'en' ? '/en/projects' : '/projects') + '">' + L.allProjects + '</a></li>' +
+    ctx.projects.map((p) => '<li><a href="' + (ctx.lang === 'en' ? '/en/projects/' : '/projects/') + p.slug + '">' + p.titleAr + '</a></li>').join('') +
     '</ul></div>',
-    '<div class="footer-col"><h4>أحمد</h4><ul>' +
-    '<li><a href="/#about">من أنا</a></li>',
-    '<li><a href="/#process">منهجية الشغل</a></li>',
-    '<li><a href="/#contact">تواصل معايا</a></li>',
+    '<div class="footer-col"><h4>' + L.colAhmed + '</h4><ul>' +
+    '<li><a href="' + (ctx.lang === 'en' ? '/en#about' : '/#about') + '">' + L.aboutLink + '</a></li>',
+    '<li><a href="' + (ctx.lang === 'en' ? '/en#process' : '/#process') + '">' + L.processLink + '</a></li>',
+    '<li><a href="' + (ctx.lang === 'en' ? '/en#contact' : '/#contact') + '">' + L.contactLink + '</a></li>',
     '</ul></div>',
     '</div>',
     '<div class="footer-bottom">',
-    '<p>© 2026 ' + SITE.brandFull + ' — ' + SITE.lastmodLabel + '</p>',
+    '<p>' + L.rights + '</p>',
     '</div>',
     '</div>',
     '</footer>',
   ].join('\n');
 }
 
-// ─── شات n8n (نفس بنية الموقع الأصلي بالحرف) ─────
-function chatWidget() {
+// ─── شات n8n + واتساب العائم ─────
+function chatWidget(ctx) {
+  const L = ctx.ui;
   return [
     '<div class="chat-backdrop" id="chatBackdrop"></div>',
-    '<div class="chat-widget" id="chatWidget">',
-    '<button class="chat-floating-btn" id="chatFloatingBtn" aria-label="افتح المساعد الذكي">',
+    '<div class="chat-widget" id="chatWidget" data-lang="' + ctx.lang + '" data-wa="' + SITE.whatsappCta + '">',
+    '<button class="chat-floating-btn" id="chatFloatingBtn" aria-label="' + L.chatOpenAria + '">',
     I.chat,
-    '<span class="chat-tooltip">جرب المساعد الذكي بنفسك</span>',
+    '<span class="chat-tooltip">' + L.chatTooltip + '</span>',
     '</button>',
-    '<div class="chat-window" id="chatWindow" role="dialog" aria-label="المساعد الذكي">',
+    '<div class="chat-window" id="chatWindow" role="dialog" aria-label="' + L.chatTitle + '">',
     '<div class="chat-header">',
     '<div class="chat-header-info">',
-    '<h4>المساعد الذكي</h4>',
-    '<span>بيشتغل بذكاء اصطناعي حقيقي</span>',
+    '<h4>' + L.chatTitle + '</h4>',
+    '<span>' + L.chatSub + '</span>',
     '</div>',
-    '<button class="chat-close-btn" id="chatCloseBtn" aria-label="إغلاق الشات">' + I.close + '</button>',
+    '<button class="chat-close-btn" id="chatCloseBtn" aria-label="' + L.chatCloseAria + '">' + I.close + '</button>',
     '</div>',
     '<div class="chat-messages" id="chatMessages"></div>',
     '<div class="chat-input-area">',
-    '<input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off">',
-    '<button class="chat-send-btn" id="chatSendBtn" aria-label="إرسال">' + I.send + '</button>',
+    '<input type="text" id="chatInput" placeholder="' + L.chatPlaceholder + '" autocomplete="off">',
+    '<button class="chat-send-btn" id="chatSendBtn" aria-label="' + L.chatSendAria + '">' + I.send + '</button>',
     '</div>',
     '</div>',
     '</div>',
-    '<a href="' + SITE.whatsappCta + '" target="_blank" rel="noopener" class="wa-float" aria-label="تواصل على واتساب">' + I.whatsapp + '<span class="wa-tip">ابعتلي رسالة</span></a>',
+    '<a href="' + SITE.whatsappCta + '" target="_blank" rel="noopener" class="wa-float" aria-label="' + L.waFloatAria + '">' + I.whatsapp + '<span class="wa-tip">' + L.waTip + '</span></a>',
   ].join('\n');
 }
 
@@ -283,7 +317,8 @@ function faqBlock(items) {
   );
 }
 
-function ctaBand(cta) {
+function ctaBand(cta, ctx) {
+  const L = ctx.ui;
   return (
     '<section class="cta-band" id="contact">' +
     '<div class="container reveal">' +
@@ -301,22 +336,22 @@ function ctaBand(cta) {
 
 function breadcrumbs(items) {
   return (
-    '<nav class="breadcrumbs" aria-label="مسار الصفحة"><ol>' +
+    '<nav class="breadcrumbs" aria-label="breadcrumb"><ol>' +
     items.map((it, i) => (i === items.length - 1 ? '<li aria-current="page">' + it.name + '</li>' : '<li><a href="' + it.item + '">' + it.name + '</a></li>')).join('') +
     '</ol></nav>'
   );
 }
 
-function pageShell(page, bodyHtml, schemas) {
+function pageShell(page, bodyHtml, schemas, ctx) {
   return [
-    head(page),
+    head(page, ctx),
     '<body>',
-    header(page.path || '/'),
+    header(page.path || '/', ctx),
     '<main id="main">',
     bodyHtml,
     '</main>',
-    footer(),
-    chatWidget(),
+    footer(ctx),
+    chatWidget(ctx),
     (schemas || []).map(ld).join('\n'),
     '<script src="/assets/js/main.js" defer></script>',
     '<script src="/assets/js/chat-widget.js" defer></script>',
