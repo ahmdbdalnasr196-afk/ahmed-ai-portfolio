@@ -5,5 +5,8 @@
   "description": "A⁴ — Ahmed AI Automation Agency: الموقع بيتولد من مصادر src/ وقت النشر",
   "scripts": {
     "build": "node src/build.cjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
   }
 }
