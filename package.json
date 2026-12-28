@@ -1,8 +1,8 @@
 {
   "name": "a4agency-site",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "A⁴ — Ahmed AI Automation Agency: الموقع بيتولد من مصادر src/ وقت النشر",
+  "description": "A⁴ — Ahmed AI Automation Agency: النسخة الموحدة 2.1 — الموقع بيتولد من مصادر src/ وقت النشر",
   "scripts": {
     "build": "node src/build.cjs"
   },
