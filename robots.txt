@@ -1,40 +1,66 @@
+# A4 Agency public site: allow discovery by major search and AI systems.
 User-agent: *
 Allow: /
 
-# ChatGPT (OpenAI)
+# Google Search, including AI Overviews and AI Mode.
+User-agent: Googlebot
+Allow: /
+
+# Google-Extended is a data-use control token for Gemini/Vertex AI, not a separate crawler.
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI: ChatGPT Search, model-training crawler, and user-initiated retrieval.
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: OAI-SearchBot
+# Anthropic: Claude Search, user-directed retrieval, and model-training crawler.
+User-agent: Claude-SearchBot
 Allow: /
 
-# Google AI Overviews / Gemini
-User-agent: Google-Extended
+User-agent: Claude-User
 Allow: /
 
-# Perplexity
-User-agent: PerplexityBot
-Allow: /
-
-# Anthropic (Claude)
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: anthropic-ai
+# Perplexity search crawler and user-triggered page fetcher.
+User-agent: PerplexityBot
 Allow: /
 
-# Common Crawl
-User-agent: CCBot
+User-agent: Perplexity-User
 Allow: /
 
-# Meta AI
+# Microsoft Bing Search and Copilot discovery.
+User-agent: bingbot
+Allow: /
+
+# Apple Search surfaces (Spotlight, Siri, Safari) and AI-training preference.
+User-agent: Applebot
+Allow: /
+
+# Applebot-Extended is a usage-control token, not a crawler.
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta public-web discovery and user-triggered fetching.
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
 User-agent: FacebookBot
 Allow: /
 
-User-agent: meta-externalagent
+# Common Crawl.
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://a4agency.site/sitemap.xml
