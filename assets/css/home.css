@@ -1,0 +1,130 @@
+/* home.css — الهيرو والسيكشنز الخاصة بالرئيسية */
+
+/* ─── الهيرو ────────────────────────────── */
+.hero {
+  position: relative; overflow: hidden;
+  padding: clamp(64px, 10vw, 120px) 0 clamp(56px, 8vw, 96px);
+}
+
+.hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.aurora {
+  position: absolute; border-radius: 50%; filter: blur(90px);
+  animation: auroraFloat 16s ease-in-out infinite alternate;
+}
+.aurora.a1 { width: 46vw; height: 46vw; top: -18vw; inset-inline-end: -10vw; background: rgba(46, 155, 255, 0.22); }
+.aurora.a2 { width: 34vw; height: 34vw; bottom: -14vw; inset-inline-start: -8vw; background: rgba(30, 111, 232, 0.18); animation-delay: -6s; }
+
+.grid-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(46, 155, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 155, 255, 0.05) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+.hero-grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(30px, 5vw, 70px); align-items: center;
+}
+
+.hero .kicker { margin-bottom: 18px; }
+
+.hero h1 { margin-bottom: 18px; }
+.hero h1 .grad {
+  background: linear-gradient(92deg, var(--glow), var(--accent) 60%, #5AB8FF);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { color: var(--muted); font-size: 1.08rem; max-width: 560px; margin-bottom: 26px; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+
+.hero-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stats .stat { flex: 1; min-width: 130px; padding: 16px 10px; background: rgba(16, 32, 58, 0.55); }
+
+/* الفيزوال بتاع الصورة */
+.hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.hero-figure { position: relative; display: flex; justify-content: center; }
+.hero-photo {
+  width: min(300px, 66vw); aspect-ratio: 1; object-fit: cover;
+  border-radius: 28px; position: relative; z-index: 2;
+  border: 1px solid var(--stroke-strong);
+  box-shadow: var(--shadow-1), 0 30px 80px rgba(46, 155, 255, 0.18);
+}
+.photo-ring {
+  position: absolute; top: 50%; left: 50%;
+  width: min(340px, 74vw); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%; border: 1px dashed var(--stroke-strong);
+  animation: spinSlow 30s linear infinite;
+}
+
+.float-card {
+  position: absolute; z-index: 3;
+  display: flex; align-items: center; gap: 9px;
+  background: rgba(13, 28, 54, 0.92); backdrop-filter: blur(8px);
+  border: 1px solid var(--stroke-strong); border-radius: 14px;
+  padding: 10px 16px; font-size: 0.85rem; font-weight: 700;
+  box-shadow: var(--shadow-1);
+  animation: floaty 5.5s ease-in-out infinite;
+}
+.float-card .icon { width: 17px; height: 17px; }
+.fc-1 { top: 4%; inset-inline-start: 2%; animation-delay: -1s; }
+.fc-2 { bottom: 10%; inset-inline-end: -2%; animation-delay: -2.6s; }
+.fc-3 { bottom: -6%; inset-inline-start: 10%; animation-delay: -4s; }
+
+.hero-sign { text-align: center; max-width: 300px; }
+.hero-sign strong { display: block; font-size: 1rem; }
+.hero-sign span { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { margin-top: 40px; }
+}
+
+@media (max-width: 480px) {
+  .float-card { font-size: 0.74rem; padding: 7px 11px; gap: 7px; }
+  .fc-1 { inset-inline-start: 0; }
+  .fc-2 { inset-inline-end: 0; }
+  .fc-3 { inset-inline-start: 6%; }
+  .hero-photo { width: min(250px, 70vw); }
+}
+
+/* ─── سيكشن من أنا ──────────────────────── */
+.about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(30px, 5vw, 64px); align-items: center; }
+.about-copy .section-head { text-align: start; margin: 0 0 20px; max-width: none; }
+.about-lead { font-size: 1.12rem; font-weight: 600; color: var(--glow); }
+.about-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+.about-list li { display: flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.about-list .icon { width: 16px; height: 16px; flex: none; color: var(--wa); }
+.about-highlight {
+  margin: 18px 0 22px; padding: 16px 20px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 6px 14px 14px 6px;
+  font-weight: 800; font-size: 1.02rem;
+}
+.about-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.about-visual { position: relative; text-align: center; }
+.about-visual img {
+  width: min(320px, 80vw); border-radius: 26px;
+  border: 1px solid var(--stroke-strong);
+  box-shadow: var(--shadow-1), 0 26px 70px rgba(46, 155, 255, 0.15);
+}
+.about-card {
+  position: absolute; bottom: -18px; inset-inline-end: 8%;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(13, 28, 54, 0.95); border: 1px solid var(--stroke-strong);
+  border-radius: 16px; padding: 12px 18px;
+  box-shadow: var(--shadow-glow);
+}
+.about-card .stat-num { font-size: 1.5rem; }
+.about-card span:last-child { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-list { grid-template-columns: 1fr; }
+  .about-visual { margin-top: 40px; }
+}

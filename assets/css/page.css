@@ -1,0 +1,28 @@
+/* page.css — هيرو الصفحات الداخلية (خدمات ومشاريع) */
+
+.page-hero {
+  position: relative; overflow: hidden;
+  padding: clamp(56px, 8vw, 96px) 0 clamp(44px, 6vw, 72px);
+}
+.page-hero .container { position: relative; z-index: 1; max-width: 900px; }
+.page-hero h1 { margin: 6px 0 16px; font-size: clamp(1.8rem, 4.2vw, 3rem); }
+.page-hero .hero-sub { color: var(--muted); font-size: 1.08rem; max-width: 720px; }
+.page-hero .hero-actions { margin-top: 26px; display: flex; gap: 13px; flex-wrap: wrap; }
+.page-hero .stats-band { margin-top: 30px; margin-bottom: 0; }
+.page-hero .breadcrumbs { margin-bottom: 6px; }
+
+/* عناوين الأقسام في الصفحات الداخلية بترتيب شبه متمركز */
+.pains-section .section-head,
+.solution-section .section-head { text-align: start; max-width: none; margin: 0 auto 30px; }
+
+.solution-section { background: linear-gradient(180deg, rgba(46, 155, 255, 0.05), transparent 70%); }
+.numbers-section { background: linear-gradient(180deg, transparent, rgba(46, 155, 255, 0.05)); }
+
+/* المعارض والصور في صفحات المشاريع */
+.project-hero .stats-band { max-width: 720px; }
+
+.gallery-section { background: linear-gradient(180deg, rgba(46, 155, 255, 0.04), transparent 60%); }
+
+.tech-section .section-head { margin-bottom: 26px; }
+
+.related-section { background: linear-gradient(180deg, transparent, rgba(46, 155, 255, 0.04)); }
