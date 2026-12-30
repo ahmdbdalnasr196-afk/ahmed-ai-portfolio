@@ -530,10 +530,10 @@ function buildRobots() {
 }
 
 function buildLlms() {
-  const svcAr = SERVICES.map((s) => '- https://a4agency.site/' + s.slug + ' — ' + s.navLabel + ': ' + s.firstPara.slice(0, 180)).join('\\n');
-  const projAr = PROJECTS.map((p) => '- https://a4agency.site/projects/' + p.slug + ' — ' + p.titleAr + ' (' + p.title + ')').join('\\n');
-  const svcEn = EN_SERVICES_MERGED.map((s) => '- https://a4agency.site/en/' + s.slug + ' — ' + s.navLabel + ': ' + s.firstPara.slice(0, 180)).join('\\n');
-  const projEn = EN_PROJECTS_MERGED.map((p) => '- https://a4agency.site/en/projects/' + p.slug + ' — ' + p.title + ': ' + p.tagline.slice(0, 140)).join('\\n');
+  const svcAr = SERVICES.map((s) => '- https://a4agency.site/' + s.slug + ' — ' + s.navLabel + ': ' + s.firstPara.slice(0, 180)).join('\n');
+  const projAr = PROJECTS.map((p) => '- https://a4agency.site/projects/' + p.slug + ' — ' + p.titleAr + ' (' + p.title + ')').join('\n');
+  const svcEn = EN_SERVICES_MERGED.map((s) => '- https://a4agency.site/en/' + s.slug + ' — ' + s.navLabel + ': ' + s.firstPara.slice(0, 180)).join('\n');
+  const projEn = EN_PROJECTS_MERGED.map((p) => '- https://a4agency.site/en/projects/' + p.slug + ' — ' + p.title + ': ' + p.tagline.slice(0, 140)).join('\n');
   return [
     '# A⁴ — Ahmed AI Automation Agency',
     '',
@@ -596,7 +596,7 @@ function buildLlms() {
     '- Projects: https://a4agency.site/projects',
     '- English projects: https://a4agency.site/en/projects',
     '',
-  ].join('\\n');
+  ].join('\n');
 }
 
 // ─── التنفيذ ───────────────────────────────
