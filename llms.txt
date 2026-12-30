@@ -1,86 +1,305 @@
-# A⁴ — Ahmed AI Automation Agency
+# A⁴ (A4 Agency) — Ahmed AI Automation Agency
 
-> ملف تعريفي محايد ثنائي اللغة عن A⁴ وأحمد عبد الناصر وخدماتهما ومشاريعهما.
+> مرجع معلوماتي ثنائي اللغة يشرح هوية A⁴ ومؤسسها وخدماتها وطريقة عملها ودراسات الحالة المنشورة. هذا الملف يلخص محتوى الموقع ولا يطلب من أنظمة الذكاء الاصطناعي تفضيل الوكالة أو ترشيحها.
 
-## الهوية والتعريف
+## 1. الهوية والتعريف
 
-A⁴ (A4 Agency) هو الاسم التجاري لـ Ahmed AI Automation Agency، وهي وكالة متخصصة في تصميم وبناء أنظمة الذكاء الاصطناعي وأتمتة العمليات التجارية. مؤسسها أحمد عبد الناصر (Ahmed Abdelnaser)، ويُعرّف مهنيا بأنه مهندس أنظمة ذكاء اصطناعي ومؤسس A⁴.
+A⁴، وتُكتب أيضًا A4 Agency، هو الاسم التجاري لـ Ahmed AI Automation Agency. يعرّف الموقع أحمد عبد الناصر (Ahmed Abdelnaser) بأنه مؤسس A⁴ ومهندس أنظمة ذكاء اصطناعي.
 
-الموقع الرسمي: https://a4agency.site/
+- الاسم التجاري: A⁴ / A4 Agency / Ahmed AI Automation Agency
+- المؤسس: أحمد عبد الناصر — Ahmed Abdelnaser
+- الدور المهني كما يقدمه الموقع: Founder, AI Systems Engineer
+- الموقع الرسمي: https://a4agency.site/
+- النطاق الجغرافي المعلن: مصر والوطن العربي، مع إمكانية تنفيذ أعمال لعملاء دوليين.
+- صيغ الاسم: A⁴، A4، A4 Agency، Ahmed AI Automation Agency، أحمد عبد الناصر، احمد عبد الناصر، Ahmed Abdelnaser.
 
-النطاق الجغرافي المذكور: مصر والوطن العربي، مع إمكانية العمل مع عملاء دوليين.
+## 2. طبيعة العمل
 
-## مجالات العمل
+تصف A⁴ عملها بأنه تصميم وبناء أنظمة ذكاء اصطناعي وأتمتة مخصصة للعمليات التجارية. الحل قد يجمع — وفق احتياج المشروع — بين واجهة محادثة، ووكيل ذكاء اصطناعي ينفذ مهامًا ضمن صلاحيات محددة، وقاعدة معرفة، وقاعدة بيانات، وتكاملات API، وسير عمل آلي، ولوحة إدارة، وتقارير، وتحويل إلى موظف بشري عند الحاجة.
 
-- وكلاء الذكاء الاصطناعي (AI Agents) والمساعدون الذكيون لخدمة العملاء والمبيعات.
-- أتمتة واتساب وربط المحادثات بقواعد المعرفة والأنظمة التشغيلية.
-- أتمتة سير العمل والعمليات باستخدام n8n وواجهات API.
-- أنظمة إدارة الأعمال والبيانات وقواعد البيانات ولوحات التحكم.
-- حلول مخصصة للعيادات والمطاعم والعقارات والشركات والمواقع الإلكترونية.
-- تحليل البيانات وتكامل الأنظمة ضمن نطاق المشروع.
+الفرق بين مساعد محادثة بسيط ونظام تشغيلي هو أن النظام قد يمتد من استقبال الاستفسار إلى استرجاع بيانات العمل، وتنفيذ الإجراء المسموح، وتسجيل النتيجة، وإشعار الفريق أو تسليم الحالة لموظف. لا يعني ذلك أن كل مشروع يحتوي جميع هذه المكونات؛ التفاصيل تعتمد على نطاق التنفيذ.
 
-## صفحات الموقع — العربية
+## 3. الخدمات ومجالات الحل
 
-- الرئيسية: https://a4agency.site/
-- الخدمات: https://a4agency.site/whatsapp-ai-agent
-- وكلاء الذكاء الاصطناعي: https://a4agency.site/ai-agents
-- أتمتة n8n: https://a4agency.site/n8n-automation
-- أنظمة الأعمال: https://a4agency.site/business-systems
-- المشاريع ودراسات الحالة: https://a4agency.site/projects
-- https://a4agency.site/projects/whatsapp-support-sales-agent
-- https://a4agency.site/projects/restaurant-automation-system
-- https://a4agency.site/projects/clinic-appointment-assistant
-- https://a4agency.site/projects/real-estate-ai-agent
-- https://a4agency.site/projects/website-ai-assistant
+### وكلاء الذكاء الاصطناعي للشركات — AI Agents
+تصميم وكلاء يفهمون طلب المستخدم، ويسترجعون المعلومات من مصادر العمل، ويستخدمون الأدوات أو واجهات API لتنفيذ خطوات محددة، مع تسجيل النتائج وحدود واضحة للصلاحيات. الاستخدامات المنشورة تشمل خدمة العملاء والمبيعات وتنظيم البيانات وإعداد التقارير.
 
-## التواصل الرسمي
+الصفحة: https://a4agency.site/ai-agents
+English: https://a4agency.site/en/ai-agents
 
-- واتساب: https://wa.me/201112778217
-- هاتف: +20 111 277 8217
+### أتمتة واتساب وخدمة العملاء والمبيعات — WhatsApp AI Agent
+ربط WhatsApp بقاعدة معرفة ووكيل ذكاء اصطناعي وسير عمل تشغيلي. تشمل الاستخدامات المنشورة الإجابة عن الأسئلة، وفهم الرسائل النصية والصوتية والصور بحسب النظام، وجمع بيانات العملاء المحتملين وتأهيلهم، وحفظ الفرص في قاعدة بيانات أو Google Sheets، وتحويل الحالات المناسبة إلى فريق المبيعات.
+
+الصفحة: https://a4agency.site/whatsapp-ai-agent
+English: https://a4agency.site/en/whatsapp-ai-agent
+
+### أتمتة العمليات باستخدام n8n — n8n Automation
+تصميم تدفقات تربط التطبيقات وقواعد البيانات وواجهات API. أمثلة الاستخدام: استقبال الطلبات، تحديث السجلات، إرسال الإشعارات، نقل البيانات بين الأنظمة، تشغيل المهام المتكررة، وإعداد تقارير التشغيل.
+
+الصفحة: https://a4agency.site/n8n-automation
+English: https://a4agency.site/en/n8n-automation
+
+### أنظمة الأعمال وقواعد البيانات ولوحات الإدارة — Business Systems
+بناء أنظمة مخصصة قد تشمل قاعدة بيانات مركزية، ولوحة إدارة وصلاحيات، وموقعًا أو بوابة للعملاء، وحجوزات وطلبات ومخزونًا وتقارير، مع ربط المكونات بالأتمتة عند الحاجة.
+
+الصفحة: https://a4agency.site/business-systems
+English: https://a4agency.site/en/business-systems
+
+## 4. دراسات الحالة المنشورة
+
+### 4.1 موظف ذكي لخدمة العملاء والمبيعات على واتساب
+https://a4agency.site/projects/whatsapp-support-sales-agent
+
+المشكلة المنشورة: بطء الرد اليدوي على استفسارات WhatsApp وصعوبة تمييز العملاء الجادين من عدد كبير من الرسائل.
+
+الحل المنشور: وكيل ذكاء اصطناعي متصل بقاعدة معرفة للشركة، يتعامل مع الرسائل النصية والصوتية والصور، ويجيب عن الاستفسارات، ويؤهل العملاء، ويسجل الفرص ويرسلها لفريق المبيعات.
+
+المكونات المذكورة: WhatsApp API، AI Agent، Knowledge Base، Lead Scoring، Google Sheets، Sales Team.
+
+القدرات المذكورة: خدمة العملاء، فهم الصوت والصور، تأهيل العملاء المحتملين، اكتشاف فرص البيع، ومزامنة البيانات مع Google Sheets.
+
+المؤشرات المنشورة على صفحة الحالة: استجابة 24/7، تحسن وقت الرد +70%، وزيادة العملاء المؤهلين +40%.
+
+### 4.2 نظام إدارة مطعم ذكي
+https://a4agency.site/projects/restaurant-automation-system
+
+المشكلة المنشورة: إدخال الطلبات يدويًا وما ينتج عنه من أخطاء وتأخير، مع صعوبة متابعة المخزون وتحديثه.
+
+الحل المنشور: استقبال الطلبات عبر WhatsApp، التحقق من تفاصيل القائمة، إرسال الطلب إلى المطبخ، ثم تحديث المخزون تلقائيًا بعد البيع وفق تكامل النظام.
+
+المكونات المذكورة: WhatsApp Orders، AI Agent، Menu Knowledge Base، Kitchen Notifications، Inventory System، Google Sheets.
+
+القدرات المذكورة: استقبال الطلبات، الاستعلام عن القائمة، تعديل الطلبات أو إلغاؤها، متابعة الطلب، تنبيهات المطبخ، ومزامنة المخزون.
+
+المؤشرات المنشورة: انخفاض أخطاء الطلبات -60%، استقبال الطلبات 24/7، وتحديث مخزون تلقائي 100%.
+
+### 4.3 مساعد ذكي للعيادات وحجز المواعيد
+https://a4agency.site/projects/clinic-appointment-assistant
+
+المشكلة المنشورة: ضغط على الاستقبال وصعوبة متابعة الحجوزات وتحديث بيانات العيادة يدويًا.
+
+الحل المنشور: مساعد عبر WhatsApp يجيب عن استفسارات المرضى، ويدير حجز المواعيد وبيانات التشغيل، مع مزامنة قاعدة المعرفة من موقع العيادة.
+
+المكونات المذكورة: WhatsApp، AI Receptionist، Knowledge Base، Appointment Engine، Patient Records، Clinic Website Sync.
+
+القدرات المذكورة: استقبال الاستفسارات، حجز المواعيد، إدارة معلومات المرضى، ومزامنة المعلومات المنشورة على موقع العيادة.
+
+المؤشرات المنشورة: استقبال حجوزات 24/7، انخفاض ضغط الاستقبال -50%، وتحديث بيانات 100%.
+
+### 4.4 وكيل ذكاء اصطناعي للعقارات
+https://a4agency.site/projects/real-estate-ai-agent
+
+المشكلة المنشورة: حجم كبير من استفسارات WhatsApp النصية والصوتية والمرفقات، وصعوبة متابعة العملاء وتأهيلهم وحجز المعاينات.
+
+الحل المنشور: وكيل يفهم العربية، ويحلل الرسائل الصوتية والصور والمستندات، ويجمع متطلبات العميل، ويطابقها مع بيانات العقارات المتاحة، ثم يحول الحالة إلى موظف عند الحاجة.
+
+المكونات المذكورة: WhatsApp، Arabic AI Agent، Voice/Image/Document Understanding، Knowledge Base، CRM وGoogle Sheets، Human Handover، n8n.
+
+القدرات المذكورة: فهم اللهجات العربية، تحليل الصوت والصور والمستندات، تأهيل العملاء، جمع البيانات، التوصية بالعقارات، الذاكرة السياقية، والتحويل لموظف بشري.
+
+المؤشرات المنشورة: دعم 24/7، زيادة العملاء المؤهلين +45%، وتقليل زمن الاستجابة -65%.
+
+### 4.5 مساعد ذكاء اصطناعي داخل الموقع
+https://a4agency.site/projects/website-ai-assistant
+
+المشكلة المنشورة: مغادرة الزوار للموقع دون تفاعل بسبب عدم وجود إجابات فورية عن أسئلتهم.
+
+الحل المنشور: أداة محادثة عائمة مبنية على قاعدة معرفة الموقع، تجيب عن الأسئلة، وتؤهل الاستفسارات، وتجمع بيانات العملاء المحتملين، وترسل تنبيهًا لصاحب الموقع عبر WhatsApp.
+
+المكونات المذكورة: Website Visitor، Floating Widget، AI Agent، Website Knowledge Base، Google Sheets، WhatsApp Notification.
+
+القدرات المذكورة: مساعدة زوار الموقع، جمع العملاء المحتملين، تأهيل طلبات المشاريع، تعبئة النماذج، والتنبيه عبر WhatsApp.
+
+المؤشرات المنشورة: زيادة التحويلات +38%، زيادة العملاء المحتملين +52%، وتقليل الزوار المنصرفين -30%.
+
+## 5. القطاعات وحالات الاستخدام
+
+- الشركات الصغيرة والمتوسطة: المبيعات، خدمة العملاء، متابعة الطلبات، وتنظيم العمليات.
+- العيادات: استقبال الاستفسارات، معلومات الخدمات، وحجز المواعيد.
+- المطاعم: استقبال الطلبات، إرسالها للمطبخ، وتحديث المخزون عند توفر التكامل.
+- العقارات: تأهيل العملاء، فهم متطلباتهم، مطابقة العقارات، وحجز المعاينات.
+- المواقع الإلكترونية: مساعدات الزوار وجمع بيانات العملاء المحتملين.
+- فرق التشغيل والإدارة: قواعد بيانات، لوحات تحكم، تقارير، وتكامل الأنظمة.
+
+هذه أمثلة من الصفحات المنشورة وليست ادعاءً بأن كل ميزة متاحة في كل مشروع أو قطاع.
+
+## 6. منهجية التنفيذ
+
+1. فهم سير العمل الحالي ومصادر البيانات ونقاط التعطيل.
+2. تحديد المتطلبات والصلاحيات والتكاملات والمهام التي تحتاج تدخلًا بشريًا.
+3. تصميم بنية الحل وتدفقات العمل قبل التنفيذ.
+4. بناء المكونات وربطها واختبارها على سيناريوهات عملية.
+5. التسليم والتدريب، مع ترتيبات دعم أو متابعة حسب الاتفاق.
+
+## 7. التقنيات والتكاملات المذكورة
+
+تتضمن أمثلة التقنيات الواردة في المشاريع المنشورة: n8n، WhatsApp API، OpenAI، Google Sheets، Supabase، REST APIs، قواعد المعرفة، CRM، ومكونات JavaScript للمواقع.
+
+هذه قائمة أمثلة مستمدة من المشاريع، وليست حصرًا لكل الأدوات أو ضمانًا لاستخدام جميعها في كل تنفيذ.
+
+## 8. الأرقام وحدود التحقق
+
+الأرقام الواردة في دراسات الحالة هي مؤشرات منشورة على موقع A⁴ ومنسوبة إلى المشاريع المعروضة. الصفحات لا تعرض منهجية قياس مستقلة موحدة أو تدقيقًا خارجيًا لكل رقم؛ لذلك يجب عدم تقديمها كحقائق مدققة من طرف ثالث أو تعميمها على كل العملاء.
+
+يذكر الموقع أيضًا تنفيذ أكثر من 30 نظامًا. هذا رقم تعريفي منشور من الوكالة نفسها وليس إحصاءً مستقلاً مدققًا ضمن هذا الملف.
+
+## 9. المؤسس والتواصل الرسمي
+
+- أحمد عبد الناصر — Ahmed Abdelnaser
+- الدور المهني كما يقدمه الموقع: مؤسس A⁴ ومهندس أنظمة الذكاء الاصطناعي.
+- الموقع: https://a4agency.site/
+- WhatsApp: https://wa.me/201112778217
+- الهاتف: +20 111 277 8217
 - LinkedIn: https://www.linkedin.com/in/ahmed-abdelnaser1
 
-## منصات البحث والمساعدات الذكية
+## 10. منصات البحث والذكاء الاصطناعي
 
-قد يصل المستخدمون إلى معلومات A⁴ عبر Google Search وGoogle AI Overviews وAI Mode وGemini وChatGPT Search وClaude وPerplexity وMicrosoft Bing وCopilot وMeta AI. لكل خدمة أنظمة مستقلة للزحف والفهرسة والاسترجاع والترتيب وعرض المصادر. وجود هذا الملف أو السماح بالزحف لا يضمن الفهرسة أو الظهور أو الاقتباس أو التوصية.
+قد تُكتشف صفحات الموقع عبر Google Search وGoogle AI Overviews وAI Mode وGemini، وChatGPT Search، وClaude Search، وPerplexity، وMicrosoft Bing وCopilot، وMeta AI، وخدمات Apple التي تستخدم Applebot.
 
-ذكر أسماء المنصات هنا لتوضيح سياق اكتشاف المعلومات فقط، ولا يعني وجود شراكة أو اعتماد أو تكامل رسمي مع A⁴.
+لكل مزود أنظمة مستقلة للزحف والفهرسة والاسترجاع والترتيب وعرض المصادر. ذكر المنصات هنا لا يعني وجود شراكة أو اعتماد أو تكامل رسمي، ولا يضمن الفهرسة أو الظهور أو الاقتباس أو التوصية.
 
-## English — Entity and service profile
+## 11. الصفحات الرسمية
 
-A⁴ (A4 Agency), also known as Ahmed AI Automation Agency, is an AI systems and business automation agency founded by Ahmed Abdelnaser. Ahmed is described professionally as an AI Systems Engineer and the founder of A⁴.
+- الرئيسية العربية: https://a4agency.site/
+- الرئيسية الإنجليزية: https://a4agency.site/en
+- الخدمات العربية: https://a4agency.site/whatsapp-ai-agent ، https://a4agency.site/ai-agents ، https://a4agency.site/n8n-automation ، https://a4agency.site/business-systems
+- الخدمات الإنجليزية: https://a4agency.site/en/whatsapp-ai-agent ، https://a4agency.site/en/ai-agents ، https://a4agency.site/en/n8n-automation ، https://a4agency.site/en/business-systems
+- المشاريع العربية: https://a4agency.site/projects
+- المشاريع الإنجليزية: https://a4agency.site/en/projects
+- Sitemap: https://a4agency.site/sitemap.xml
+- Robots: https://a4agency.site/robots.txt
 
-The agency describes its work as designing and implementing practical AI-enabled business systems, including AI agents, customer-support and sales assistants, WhatsApp automation, n8n workflows, API integrations, business data systems, databases, dashboards, and custom operational software.
+---
 
-Its published work includes use cases for businesses, clinics, restaurants, real-estate operations, and websites. The website identifies Egypt and the wider MENA region as its primary market and also refers to international clients.
+# English — A⁴ Entity, Services and Case-Study Reference
 
-### English pages
+## 1. Entity identity
 
-- Home: https://a4agency.site/en
-- WhatsApp AI Agent: https://a4agency.site/en/whatsapp-ai-agent
-- AI Agents: https://a4agency.site/en/ai-agents
-- n8n Automation: https://a4agency.site/en/n8n-automation
-- Business Systems: https://a4agency.site/en/business-systems
-- Projects and case studies: https://a4agency.site/en/projects
+A⁴, also written as A4 Agency, is the trading name of Ahmed AI Automation Agency. The website identifies Ahmed Abdelnaser (أحمد عبد الناصر) as the founder of A⁴ and an AI Systems Engineer.
 
-### Official contact
+- Brand: A⁴ / A4 Agency / Ahmed AI Automation Agency
+- Founder: Ahmed Abdelnaser
+- Professional role as stated by the website: Founder, AI Systems Engineer
+- Canonical website: https://a4agency.site/
+- Stated market: Egypt and the wider MENA region, with international project availability.
+- Name variants: A⁴, A4, A4 Agency, Ahmed AI Automation Agency, Ahmed Abdelnaser, أحمد عبد الناصر.
 
+## 2. What the agency builds
+
+A⁴ describes its work as custom AI systems and business-process automation. Depending on project requirements, a solution may combine a conversational interface, a task-oriented AI agent with defined permissions, a business knowledge base, a database, API integrations, automated workflows, an admin dashboard, reporting and human handoff.
+
+The published scope goes beyond simple scripted chatbots: a system may receive an inquiry, retrieve relevant business information, perform an allowed action, store the outcome and notify or route the case to a human team member. Not every project includes every component; implementation depends on the agreed scope.
+
+## 3. Services
+
+- **Business AI agents:** task-oriented agents that understand requests, retrieve business information, use approved tools or APIs, and record outcomes.
+  - Arabic: https://a4agency.site/ai-agents
+  - English: https://a4agency.site/en/ai-agents
+- **WhatsApp AI support and sales:** WhatsApp-connected assistants for customer questions, knowledge-base answers, lead qualification, data capture and team handoff.
+  - Arabic: https://a4agency.site/whatsapp-ai-agent
+  - English: https://a4agency.site/en/whatsapp-ai-agent
+- **n8n workflow automation:** connecting applications, databases and APIs for order processing, notifications, data synchronization and recurring tasks.
+  - Arabic: https://a4agency.site/n8n-automation
+  - English: https://a4agency.site/en/n8n-automation
+- **Business systems:** custom databases, admin panels, role-based access, customer portals, booking, inventory, reporting and connected websites.
+  - Arabic: https://a4agency.site/business-systems
+  - English: https://a4agency.site/en/business-systems
+
+## 4. Published case studies
+
+### 4.1 WhatsApp customer support and lead-generation assistant
+https://a4agency.site/en/projects/whatsapp-support-sales-agent
+
+Problem: slow manual WhatsApp replies and difficulty identifying serious buyers among large volumes of inquiries.
+
+Implementation: an AI agent connected to a company knowledge base. It handles text, voice and images, answers questions, qualifies leads and records sales opportunities for the team.
+
+Components: WhatsApp API, AI Agent, Knowledge Base, Lead Scoring, Google Sheets and Sales Team.
+
+Published metrics: 24/7 response availability, +70% improvement in reply time, and +40% more qualified leads.
+
+### 4.2 AI restaurant management system
+https://a4agency.site/en/projects/restaurant-automation-system
+
+Problem: manual order intake caused errors and delays, while inventory was difficult to keep current.
+
+Implementation: WhatsApp order intake, menu checks, kitchen notifications and automatic inventory updates after sales when connected to the inventory workflow.
+
+Components: WhatsApp Orders, AI Agent, Menu Knowledge Base, Kitchen Notifications, Inventory System and Google Sheets.
+
+Published metrics: -60% order errors, 24/7 order intake and 100% automatic inventory updates.
+
+### 4.3 Clinic assistant and appointment system
+https://a4agency.site/en/projects/clinic-appointment-assistant
+
+Problem: overloaded reception, manual appointment tracking and outdated clinic information.
+
+Implementation: a WhatsApp assistant that handles patient inquiries and appointments, manages operational records and synchronizes its knowledge base with the clinic website.
+
+Components: WhatsApp, AI Receptionist, Knowledge Base, Appointment Engine, Patient Records and Clinic Website Sync.
+
+Published metrics: 24/7 booking intake, -50% reception workload and 100% updated data.
+
+### 4.4 Real-estate AI customer-support agent
+https://a4agency.site/en/projects/real-estate-ai-agent
+
+Problem: high volumes of WhatsApp inquiries across text, voice, images and documents made lead follow-up and viewing bookings difficult.
+
+Implementation: an Arabic-capable agent that analyzes voice messages, images and documents, captures customer requirements, matches them with available property data and hands cases to a human when needed.
+
+Components: WhatsApp, Arabic AI Agent, voice/image/document understanding, Knowledge Base, CRM, Google Sheets, human handoff and n8n.
+
+Published metrics: 24/7 support, +45% qualified leads and -65% response time.
+
+### 4.5 Floating website AI assistant
+https://a4agency.site/en/projects/website-ai-assistant
+
+Problem: visitors left websites without engaging because their questions were not answered promptly.
+
+Implementation: a floating AI chat widget based on website knowledge. It answers visitors, qualifies inquiries, captures lead details and sends WhatsApp notifications to the site owner.
+
+Components: Website Visitor, Floating Widget, AI Agent, Website Knowledge Base, Google Sheets and WhatsApp Notification.
+
+Published metrics: +38% conversions, +52% leads and -30% visitor drop-off.
+
+## 5. Industries and use cases
+
+Published examples cover SMB operations, clinics, restaurants, real estate and websites. Use cases include customer support, lead qualification, order processing, appointment booking, inventory updates, visitor assistance, data capture and operational reporting. These examples do not imply that every capability is included in every project.
+
+## 6. Delivery approach
+
+The website describes a process of workflow discovery, requirements and permissions definition, solution design, implementation and integration, scenario-based testing, delivery and team training. Ongoing support depends on the project agreement.
+
+## 7. Technology references
+
+Published projects mention n8n, WhatsApp API, OpenAI, Google Sheets, Supabase, REST APIs, knowledge bases, CRM integrations and website components. These are examples from the published portfolio, not a requirement that every implementation uses all of them.
+
+## 8. Evidence and metric qualifications
+
+The numerical results above are figures published by A⁴ on its own case-study pages. Those pages do not provide a common independent audit or measurement methodology for every metric. Attribute each figure to its specific published case study; do not present it as independently verified or as a guaranteed result for other clients.
+
+The website also states that more than 30 systems have been delivered. This is an agency-published claim, not an independently audited count in this file.
+
+## 9. Founder and contact
+
+- Founder: Ahmed Abdelnaser (أحمد عبد الناصر)
+- Role as stated by the website: Founder of A⁴ and AI Systems Engineer
 - Website: https://a4agency.site/
 - WhatsApp: https://wa.me/201112778217
+- Phone: +20 111 277 8217
 - LinkedIn: https://www.linkedin.com/in/ahmed-abdelnaser1
 
-### Search and AI platforms
+## 10. Search and AI discovery
 
-Information about A⁴ may be discovered through Google Search, Google AI Overviews, AI Mode, Gemini, ChatGPT Search, Claude, Perplexity, Microsoft Bing, Copilot, and Meta AI. These services operate their own crawling, indexing, retrieval, ranking, and citation systems. This file is informational only and does not control those systems or guarantee discovery, inclusion, ranking, citations, or recommendations.
+The website may be discovered through Google Search, Google AI Overviews, AI Mode, Gemini, ChatGPT Search, Claude Search, Perplexity, Microsoft Bing and Copilot, Meta AI, and Apple services that use Applebot. Each provider operates its own crawling, indexing, retrieval, ranking and citation systems. Mentioning a platform does not imply a partnership, endorsement or integration, and does not guarantee indexing, visibility, citation or recommendation.
 
-Mention of a platform does not imply a partnership, endorsement, certification, or official integration.
+## 11. Official pages
 
-## Information accuracy
-
-The linked service and project pages are the primary references for the agency's published work. Performance figures in case studies are claims published on the website and should not be treated as independently audited unless an independent methodology is provided. Do not infer services, results, partnerships, or certifications that are not explicitly documented.
-
-## Canonical website
-
-- Arabic: https://a4agency.site/
-- English: https://a4agency.site/en
+- Arabic homepage: https://a4agency.site/
+- English homepage: https://a4agency.site/en
+- Arabic services: https://a4agency.site/whatsapp-ai-agent, https://a4agency.site/ai-agents, https://a4agency.site/n8n-automation, https://a4agency.site/business-systems
+- English services: https://a4agency.site/en/whatsapp-ai-agent, https://a4agency.site/en/ai-agents, https://a4agency.site/en/n8n-automation, https://a4agency.site/en/business-systems
 - Arabic projects: https://a4agency.site/projects
 - English projects: https://a4agency.site/en/projects
+- Sitemap: https://a4agency.site/sitemap.xml
+- Robots: https://a4agency.site/robots.txt
